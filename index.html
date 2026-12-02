@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Waste Inspector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>♻️ Smart Waste Inspector</h1>
+        <p>AI-Based Intelligent Waste Contamination & Recycling Quality Inspector</p>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome-section">
+            <h2>Welcome to Smart Waste Inspector</h2>
+            <p>Upload a waste image to inspect its material, contamination level and recycling quality.</p>
+        </section>
+
+        <div class="dashboard">
+
+            <section class="upload-card">
+                <h2>📷 Upload Waste Image</h2>
+                <p>Select a plastic or paper waste image.</p>
+
+                <input type="file" id="imageInput" accept="image/*">
+
+                <div class="image-preview">
+                    <img id="previewImage" alt="Waste Image Preview" style="display:none; max-width:100%;">
+                </div>
+
+                <button id="inspectButton">Inspect Waste</button>
+            </section>
+
+            <section class="result-card">
+                <h2>🤖 AI Inspection Report</h2>
+
+                <p><strong>Detected Waste:</strong></p>
+                <p id="prediction">Waiting for inspection...</p>
+
+                <p><strong>AI Confidence:</strong></p>
+                <p id="confidence">--</p>
+
+                <h3>Recycling Quality Score</h3>
+
+                <div id="scoreCircle" class="score-circle">
+                    <span id="scoreValue">--</span>
+                </div>
+
+                <p id="qualityScore">--</p>
+
+                <h3>♻️ Recommendation</h3>
+                <p id="recommendation">Upload an image to get a recommendation.</p>
+            </section>
+
+        </div>
+
+        <section class="history-section">
+            <h2>📋 Inspection History</h2>
+            <p>View your previous waste inspections.</p>
+
+            <button id="clearHistoryButton" class="clear-history-button">
+                Clear History
+            </button>
+
+            <div id="historyList"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Smart Waste Inspector | AI-Based Recycling Quality Inspection</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
